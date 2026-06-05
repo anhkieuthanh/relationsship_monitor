@@ -23,6 +23,7 @@ export interface UserPersonalProfile {
   zodiac: string;
   element?: string;
   canChi?: string;
+  hometown?: string; // Quê quán
 }
 
 export interface Relation {
@@ -35,6 +36,7 @@ export interface Relation {
   year?: number; // Sinh nhật có thể không rõ năm sinh, nhưng nếu có năm sinh thì tính được Mệnh, không có thì chỉ tính Cung Hoàng Đạo
   phone?: string;
   email?: string;
+  hometown?: string; // Quê quán
   circle: RelationCircle;
   relationStrength: number; // 0 - 100
   notes: string;
@@ -48,6 +50,12 @@ export interface Relation {
   gifts: GiftItem[];
   aiAnalysis?: AIAnalysis;
   
+  // Custom new relationship perspectives
+  lastContactDate?: string; // Tương tác gần nhất
+  interactionFrequency?: 'Hàng tuần' | 'Hàng tháng' | 'Hàng quý' | 'Hàng năm'; // Tần suất duy trì
+  loveLanguage?: 'Lời nói ái ngữ' | 'Thời gian chất lượng' | 'Quà tặng chu đáo' | 'Hành động giúp đỡ' | 'Cử chỉ ân cần'; // Ngôn ngữ yêu thương chính
+  sharedInterest?: 'Sự nghiệp' | 'Cà phê & Đàm đạo' | 'Khám phá & Trải nghiệm' | 'Học thuật & Triết lý' | 'Tâm sự gia đình' | 'Nghệ thuật & Sáng tạo'; // Điểm chung cốt lõi
+
   createdAt: string;
   updatedAt: string;
 }

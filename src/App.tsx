@@ -174,7 +174,7 @@ export default function App() {
     <div className="min-h-screen bg-[#F9F7F2] text-[#1A1A1A] flex flex-col font-sans selection:bg-neutral-800 selection:text-white p-2 sm:p-4 md:p-6">
       
       {/* Outer Editorial Border Frame simulating paper ledger */}
-      <div className="mx-auto w-full max-w-7xl bg-[#F9F7F2] border-[8px] md:border-[12px] border-white shadow-xl flex flex-col overflow-hidden min-h-[92vh] border-solid">
+      <div className="mx-auto w-full max-w-7xl bg-[#F9F7F2] border-[8px] md:border-[12px] border-white shadow-xl flex flex-col overflow-hidden min-h-[92vh] border-solid rounded-3xl">
         
         {/* Upper Brand Info Utility Rail */}
         <div className="bg-black text-[#F9F7F2] text-[10px] sm:text-xs font-mono py-2.5 px-6 flex items-center justify-between border-b border-black">
@@ -195,7 +195,7 @@ export default function App() {
               CƠ QUAN QUAN HỆ
             </h1>
             <p className="font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-[#1A1A1A]/60 font-medium">
-              Dunbar Core • Luận Điểm Mệnh Số & Chiêm Tinh Học • Gợi Ý Cải Danh AI
+              Số Hóa Quản Lý Mối Quan Hệ & Báo Cáo Tương Hợp Bản Mệnh
             </p>
           </div>
           <div className="text-left md:text-right font-editorial-serif shrink-0">
@@ -208,11 +208,11 @@ export default function App() {
         <div className="flex-1 p-4 sm:p-6 md:p-8 space-y-6">
           
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-4 border-b border-black/10">
-            <div className="flex flex-wrap items-center gap-1.5 bg-white p-1 border border-black/10 shadow-xs">
+            <div className="flex flex-wrap items-center gap-1.5 bg-white p-1 border border-black/10 shadow-xs rounded-xl">
               <button
                 id="tab-view-dashboard"
                 onClick={() => setActiveView('dashboard')}
-                className={`px-4 py-2 text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-2 ${
+                className={`px-4 py-2 text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-2 rounded-lg ${
                   activeView === 'dashboard' 
                     ? 'bg-black text-white font-semibold' 
                     : 'text-[#1A1A1A]/70 hover:text-black hover:bg-neutral-100'
@@ -224,7 +224,7 @@ export default function App() {
               <button
                 id="tab-view-relations"
                 onClick={() => setActiveView('relations')}
-                className={`px-4 py-2 text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-2 ${
+                className={`px-4 py-2 text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-2 rounded-lg ${
                   activeView === 'relations' 
                     ? 'bg-black text-white font-semibold' 
                     : 'text-[#1A1A1A]/70 hover:text-black hover:bg-neutral-100'
@@ -240,7 +240,7 @@ export default function App() {
                 <button
                   id="btn-clear-circle-filter"
                   onClick={() => setSelectedCircle(null)}
-                  className="px-3 py-2 text-[10px] font-mono border border-red-200 uppercase bg-red-50 text-red-700 hover:bg-red-100 transition-all font-bold"
+                  className="px-3 py-2 text-[10px] font-mono border border-red-200 uppercase bg-red-50 text-red-700 hover:bg-red-100 transition-all font-bold rounded-lg"
                 >
                   Xóa Vòng {selectedCircle} ✕
                 </button>
@@ -252,7 +252,7 @@ export default function App() {
                   setEditingRelation(null);
                   setIsAddEditOpen(true);
                 }}
-                className="px-4 py-2 bg-black hover:bg-neutral-800 text-white font-mono uppercase font-bold text-xs shadow-sm transition-all flex items-center gap-2 cursor-pointer border border-black hover:border-neutral-800"
+                className="px-4 py-2 bg-black hover:bg-neutral-800 text-white font-mono uppercase font-bold text-xs shadow-sm transition-all flex items-center gap-2 cursor-pointer border border-black hover:border-neutral-800 rounded-lg"
               >
                 <Plus className="w-4 h-4" />
                 Ghi chép liên kết mới
@@ -283,7 +283,7 @@ export default function App() {
                 <div className="space-y-4">
                   
                   {/* Advanced Multi-Tier Search & Filtering Drawer */}
-                  <div className="bg-white p-5 border border-black/15 shadow-sm space-y-4">
+                  <div className="bg-white p-5 border border-black/15 shadow-sm space-y-4 rounded-2xl">
                     <div className="flex items-center gap-2 pb-2 border-b border-black/5">
                       <SlidersHorizontal className="w-3.5 h-3.5 text-[#1A1A1A]/60" />
                       <span className="text-[10px] font-mono uppercase tracking-widest text-[#1A1A1A]/60 font-bold">Bộ lọc thư mục</span>
@@ -380,7 +380,7 @@ export default function App() {
 
                 {/* Listing grids */}
                 {filteredRelations.length === 0 ? (
-                  <div className="p-12 text-center bg-white border border-black/15 rounded-none text-neutral-400 space-y-3">
+                  <div className="p-12 text-center bg-white border border-black/15 rounded-2xl text-neutral-400 space-y-3">
                     <Contact2 className="w-10 h-10 mx-auto opacity-30 stroke-1" />
                     <p className="text-sm font-editorial-serif italic">Thư mục trống hoặc không khớp điều kiện lọc.</p>
                   </div>
@@ -396,12 +396,12 @@ export default function App() {
                             setSelectedRelation(relation);
                             setIsDetailOpen(true);
                           }}
-                          className="bg-white p-5 border border-black/15 hover:border-black hover:bg-neutral-50/40 shadow-[3px_3px_0px_rgba(0,0,0,0.05)] hover:shadow-[5px_5px_0px_rgba(0,0,0,0.1)] cursor-pointer transition-all duration-200 flex justify-between items-start group rounded-none"
+                          className="bg-white p-5 border border-black/15 hover:border-black hover:bg-neutral-50/40 shadow-[3px_3px_0px_rgba(0,0,0,0.05)] hover:shadow-[5px_5px_0px_rgba(0,0,0,0.1)] cursor-pointer transition-all duration-200 flex justify-between items-start group rounded-xl"
                         >
                           <div className="space-y-3 truncate pr-2">
                             <div className="flex items-center gap-3">
                               <div 
-                                className="w-9 h-9 rounded-none flex items-center justify-center text-xs font-mono font-bold text-white shadow-sm shrink-0 border border-black/10"
+                                className="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-mono font-bold text-white shadow-sm shrink-0 border border-black/10"
                                 style={{ backgroundColor: mStyle?.color || "#1A1A1A" }}
                               >
                                 {relation.name.split(' ').pop()?.charAt(0)}
@@ -419,15 +419,54 @@ export default function App() {
                             {/* Destiny labels badges */}
                             <div className="flex flex-wrap items-center gap-1.5 pt-1">
                               {/* Zodiac badge */}
-                              <span className="text-[9px] font-mono uppercase bg-[#F9F7F2] border border-black/15 text-black px-2 py-0.5 rounded-none inline-flex items-center gap-1">
-                                <MoonStar className="w-2.5 h-2.5" />
+                              <span className="text-[9px] font-mono uppercase bg-[#F9F7F2] border border-black/15 text-black px-2 py-0.5 rounded-lg inline-flex items-center gap-1">
+                                <MoonStar className="w-2.5 h-2.5 text-neutral-500" />
                                 {relation.zodiac}
                               </span>
 
                               {/* Element badge if present */}
                               {relation.element && (
-                                <span className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded-none border ${mStyle?.border} ${mStyle?.bg} ${mStyle?.text}`}>
+                                <span className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded-lg border ${mStyle?.border} ${mStyle?.bg} ${mStyle?.text}`}>
                                   MỆNH {relation.element}
+                                </span>
+                              )}
+
+                              {/* Contact temperature/warmth badge */}
+                              {relation.lastContactDate && (() => {
+                                const diffDays = Math.floor((new Date('2026-06-05').getTime() - new Date(relation.lastContactDate).getTime()) / (1000 * 60 * 60 * 24));
+                                let limit = 30;
+                                const freq = relation.interactionFrequency || 'Hàng tháng';
+                                if (freq === 'Hàng tuần') limit = 7;
+                                else if (freq === 'Hàng quý') limit = 90;
+                                else if (freq === 'Hàng năm') limit = 365;
+
+                                let label = "🔥 Ấm";
+                                let bg = "bg-emerald-50 text-emerald-800 border-emerald-200";
+                                if (diffDays > limit * 1.5) {
+                                  label = "💤 Đông";
+                                  bg = "bg-slate-100 text-slate-600 border-slate-300";
+                                } else if (diffDays > limit) {
+                                  label = "🌬️ Nguội";
+                                  bg = "bg-amber-50 text-amber-800 border-amber-300";
+                                }
+                                return (
+                                  <span className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded-lg border ${bg}`}>
+                                    {label}
+                                  </span>
+                                );
+                              })()}
+
+                              {/* Love language badge */}
+                              {relation.loveLanguage && (
+                                <span className="text-[9px] font-mono uppercase bg-rose-50 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-lg">
+                                  💖 {relation.loveLanguage}
+                                </span>
+                              )}
+
+                              {/* Shared Interest badge */}
+                              {relation.sharedInterest && (
+                                <span className="text-[9px] font-mono uppercase bg-indigo-50 text-indigo-700 border border-indigo-200 px-2 py-0.5 rounded-lg">
+                                  🤝 {relation.sharedInterest}
                                 </span>
                               )}
                             </div>
@@ -453,12 +492,12 @@ export default function App() {
                           </div>
 
                           <div className="flex flex-col items-end shrink-0 gap-2">
-                            <span className="text-[9px] font-mono font-bold text-black border border-black/25 bg-neutral-100 rounded-none px-2 py-0.5 uppercase tracking-wider">
+                            <span className="text-[9px] font-mono font-bold text-black border border-black/25 bg-neutral-100 rounded-lg px-2 py-0.5 uppercase tracking-wider">
                               {relation.relationStrength}% GẮN BÓ
                             </span>
 
                             {relation.aiAnalysis && (
-                              <span className="inline-flex items-center gap-1 text-[9px] text-neutral-800 bg-neutral-100 font-mono font-bold px-1.5 py-0.5 rounded-none border border-black/30 border-dashed animate-pulse">
+                              <span className="inline-flex items-center gap-1 text-[9px] text-neutral-800 bg-neutral-100 font-mono font-bold px-1.5 py-0.5 rounded-lg border border-black/30 border-dashed animate-pulse">
                                 <Sparkles className="w-2.5 h-2.5 text-amber-500" />
                                 LUẬN GIẢI AI
                               </span>

@@ -93,11 +93,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-6">
       
-      {/* 0. LÁ SỐ CÁ NHÂN (HỒ SƠ THAM CHIẾU) */}
-      <div className="bg-white border-2 border-black p-6 shadow-[4px_4px_0px_rgba(0,0,0,0.15)] rounded-none relative overflow-hidden transition-all duration-300">
+      {/* 0. LÁ SỐ CÁNHÂN (HỒ SƠ THAM CHIẾU) */}
+      <div className="bg-white border-2 border-black p-6 shadow-[4px_4px_0px_rgba(0,0,0,0.15)] rounded-2xl relative overflow-hidden transition-all duration-300">
         
         {/* Aesthetic Corner Accents representing an old book ledger */}
-        <div className="absolute top-0 right-0 w-16 h-16 bg-[#F9F7F2] border-b-2 border-l-2 border-black flex items-center justify-center text-xs font-mono font-bold tracking-widest text-[#1A1A1A]/40 uppercase select-none">
+        <div className="absolute top-0 right-0 w-16 h-16 bg-[#F9F7F2] border-b-2 border-l-2 border-black flex items-center justify-center text-xs font-mono font-bold tracking-widest text-[#1A1A1A]/40 uppercase select-none rounded-bl-xl">
           Chủ Bản
         </div>
 
@@ -112,7 +112,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           /* Form state: Enter/Edit your own birth config */
           <form onSubmit={handleSave} className="space-y-4">
             <p className="text-xs text-neutral-500 font-mono leading-relaxed max-w-2xl uppercase">
-              Thiết lập chính xác thông tin ngày giờ sinh của bạn để hệ thống tự động bốc quẻ ngũ hành bản mệnh, từ đó luận giải tương hạp tương sinh đối với mỗi người trong vòng kết nối Dunbar của bạn.
+              Thiết lập ngày sinh của bạn để hệ thống xác định bản mệnh ngũ hành, hỗ trợ phân tích mức độ đồng điệu cùng các thành viên trong vòng kết nối.
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
@@ -125,7 +125,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   placeholder="Họ tên của bạn..."
                   value={myName}
                   onChange={(e) => setMyName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-black bg-[#F9F7F2]/35 focus:outline-none focus:bg-white"
+                  className="w-full px-3 py-2 text-sm border border-black bg-[#F9F7F2]/35 focus:outline-none focus:bg-white rounded-lg"
                   required
                 />
               </div>
@@ -136,7 +136,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <select
                   value={myGender}
                   onChange={(e) => setMyGender(e.target.value as any)}
-                  className="w-full px-3 py-2 text-xs font-mono uppercase border border-black bg-white focus:outline-none"
+                  className="w-full px-3 py-2 text-xs font-mono uppercase border border-black bg-white focus:outline-none rounded-lg"
                 >
                   <option value="Nam">Nam</option>
                   <option value="Nữ">Nữ</option>
@@ -151,21 +151,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <select
                     value={myDay}
                     onChange={(e) => setMyDay(parseInt(e.target.value))}
-                    className="px-2 py-2 text-xs font-mono border border-black bg-white"
+                    className="px-2 py-2 text-xs font-mono border border-black bg-white rounded-lg"
                   >
                     {daysList.map(d => <option key={d} value={d}>Ngày {d}</option>)}
                   </select>
                   <select
                     value={myMonth}
                     onChange={(e) => setMyMonth(parseInt(e.target.value))}
-                    className="px-2 py-2 text-xs font-mono border border-black bg-white"
+                    className="px-2 py-2 text-xs font-mono border border-black bg-white rounded-lg"
                   >
                     {monthsList.map(m => <option key={m} value={m}>Tháng {m}</option>)}
                   </select>
                   <select
                     value={myYear}
                     onChange={(e) => setMyYear(parseInt(e.target.value))}
-                    className="px-2 py-2 text-xs font-mono border border-black bg-white"
+                    className="px-2 py-2 text-xs font-mono border border-black bg-white rounded-lg"
                   >
                     {yearsList.map(y => <option key={y} value={y}>{y}</option>)}
                   </select>
@@ -179,14 +179,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsEditingMyProfile(false)}
-                  className="px-4 py-2 border border-black bg-white hover:bg-neutral-50 text-xs font-mono font-bold uppercase transition-all"
+                  className="px-4 py-2 border border-black bg-white hover:bg-neutral-50 text-xs font-mono font-bold uppercase transition-all rounded-lg"
                 >
                   Quay lại
                 </button>
               )}
               <button
                 type="submit"
-                className="px-5 py-2 bg-black hover:bg-neutral-900 border border-black text-white text-xs font-mono font-bold uppercase transition-all flex items-center gap-1.5"
+                className="px-5 py-2 bg-black hover:bg-neutral-900 border border-black text-white text-xs font-mono font-bold uppercase transition-all flex items-center gap-1.5 rounded-lg"
               >
                 <Save className="w-3.5 h-3.5" />
                 Lưu Thư Viện Bản Thân
@@ -216,7 +216,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
                     <div className="flex flex-wrap items-center gap-2">
                       {/* Zodiac badge */}
-                      <span className="px-3 py-1 bg-[#F9F7F2] border-2 border-black text-black text-xs font-mono uppercase font-black inline-flex items-center gap-1">
+                      <span className="px-3 py-1 bg-[#F9F7F2] border-2 border-black text-black text-xs font-mono uppercase font-black inline-flex items-center gap-1 rounded-lg">
                         <span>{myDestiny.zodiacSymbol}</span>
                         <span>{myProfile.zodiac}</span>
                       </span>
@@ -224,7 +224,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       {/* Element badge if calculated */}
                       {myProfile.element && (
                         <span 
-                          className="px-3 py-1 border-2 border-black text-xs font-mono uppercase font-black text-white"
+                          className="px-3 py-1 border-2 border-black text-xs font-mono uppercase font-black text-white rounded-lg"
                           style={{ backgroundColor: style?.color || '#1A1A1A' }}
                         >
                           MỆNH {myProfile.element} ({myProfile.canChi})
@@ -234,7 +234,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   </div>
 
                   {/* Concise calculated description */}
-                  <div className="bg-[#F9F7F2]/50 p-4 border border-black/10 text-xs text-neutral-700 leading-relaxed font-sans rounded-none">
+                  <div className="bg-[#F9F7F2]/50 p-4 border border-black/10 text-xs text-neutral-700 leading-relaxed font-sans rounded-lg">
                     <span className="font-mono font-bold text-black uppercase mr-1">[Đặc Tính Khí Lý]</span>
                     {myDestiny.defaultPersonality}
                   </div>
@@ -243,7 +243,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
                 <div className="flex flex-col justify-between items-end border-t md:border-t-0 md:border-l border-black/10 pt-4 md:pt-0 md:pl-6 shrink-0 gap-4">
                   <div className="text-left md:text-right space-y-1">
-                    <span className="text-[9px] font-mono bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 uppercase tracking-wide rounded-none inline-block font-bold">
+                    <span className="text-[9px] font-mono bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 uppercase tracking-wide rounded-full inline-block font-bold">
                       ● Hệ Thống Đã Thiết Lập
                     </span>
                     <p className="text-[10px] font-mono text-neutral-500 max-w-[200px] leading-snug uppercase">
@@ -253,7 +253,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
                   <button
                     onClick={() => setIsEditingMyProfile(true)}
-                    className="px-4 py-2 border border-black hover:bg-neutral-100 text-xs font-mono uppercase tracking-wider font-bold transition-all flex items-center gap-1.5 self-start md:self-end bg-white"
+                    className="px-4 py-2 border border-black hover:bg-neutral-100 text-xs font-mono uppercase tracking-wider font-bold transition-all flex items-center gap-1.5 self-start md:self-end bg-white rounded-lg"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     Hiệu Chỉnh Lá Số Bản Thân
@@ -268,14 +268,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* 1. Quick Stats Row with crisp Editorial borders */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         
-        <div className="bg-white p-5 border border-black shadow-[2px_2px_0px_rgba(0,0,0,0.08)] flex flex-col justify-between rounded-none">
+        <div className="bg-white p-5 border border-black shadow-[2px_2px_0px_rgba(0,0,0,0.08)] flex flex-col justify-between rounded-xl">
           <div>
             <p className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest">INNER CIRCLE (V1)</p>
             <p className="text-3xl font-black font-editorial-serif text-[#1A1A1A] mt-1">
               {c1Count} <span className="text-sm text-neutral-400 font-mono font-normal">/ 5</span>
             </p>
           </div>
-          <div className="w-full bg-neutral-100 h-1.5 mt-3 border border-black/10 overflow-hidden">
+          <div className="w-full bg-neutral-100 h-1.5 mt-3 border border-black/10 overflow-hidden rounded-full">
             <div 
               className="bg-black h-full transition-all duration-300" 
               style={{ width: `${Math.min((c1Count / 5) * 100, 100)}%` }}
@@ -283,14 +283,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        <div className="bg-white p-5 border border-black shadow-[2px_2px_0px_rgba(0,0,0,0.08)] flex flex-col justify-between rounded-none">
+        <div className="bg-white p-5 border border-black shadow-[2px_2px_0px_rgba(0,0,0,0.08)] flex flex-col justify-between rounded-xl">
           <div>
             <p className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest">KEY PARTNERS (V2)</p>
             <p className="text-3xl font-black font-editorial-serif text-[#1A1A1A] mt-1">
               {c2Count} <span className="text-sm text-neutral-400 font-mono font-normal">/ 15</span>
             </p>
           </div>
-          <div className="w-full bg-neutral-100 h-1.5 mt-3 border border-black/10 overflow-hidden">
+          <div className="w-full bg-neutral-100 h-1.5 mt-3 border border-black/10 overflow-hidden rounded-full">
             <div 
               className="bg-neutral-800 h-full transition-all duration-300" 
               style={{ width: `${Math.min((c2Count / 15) * 100, 100)}%` }}
@@ -298,14 +298,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        <div className="bg-white p-5 border border-black shadow-[2px_2px_0px_rgba(0,0,0,0.08)] flex flex-col justify-between rounded-none">
+        <div className="bg-white p-5 border border-black shadow-[2px_2px_0px_rgba(0,0,0,0.08)] flex flex-col justify-between rounded-xl">
           <div>
             <p className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest">NETWORK GRID (V3)</p>
             <p className="text-3xl font-black font-editorial-serif text-[#1A1A1A] mt-1">
               {c3Count} <span className="text-sm text-neutral-400 font-mono font-normal">/ 50</span>
             </p>
           </div>
-          <div className="w-full bg-neutral-100 h-1.5 mt-3 border border-black/10 overflow-hidden">
+          <div className="w-full bg-neutral-100 h-1.5 mt-3 border border-black/10 overflow-hidden rounded-full">
             <div 
               className="bg-neutral-600 h-full transition-all duration-300" 
               style={{ width: `${Math.min((c3Count / 50) * 100, 100)}%` }}
@@ -313,14 +313,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        <div className="bg-white p-5 border border-black shadow-[2px_2px_0px_rgba(0,0,0,0.08)] flex flex-col justify-between rounded-none">
+        <div className="bg-white p-5 border border-black shadow-[2px_2px_0px_rgba(0,0,0,0.08)] flex flex-col justify-between rounded-xl">
           <div>
             <p className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest font-bold">TOTAL LOGGED</p>
             <p className="text-3xl font-black font-editorial-serif text-[#1A1A1A] mt-1">
               {totalCount} <span className="text-[10px] text-neutral-400 font-mono font-normal uppercase">mục</span>
             </p>
           </div>
-          <div className="w-full bg-neutral-100 h-1.5 mt-3 border border-black/10 overflow-hidden">
+          <div className="w-full bg-neutral-100 h-1.5 mt-3 border border-black/10 overflow-hidden rounded-full">
             <div className="bg-neutral-400 h-full w-full" />
           </div>
         </div>
@@ -329,7 +329,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* 2. Overload Limits warning banner if any circle is overloaded */}
       {(c1Count > 5 || c2Count > 15 || c3Count > 50) && (
-        <div id="overload-warning-banner" className="bg-[#FFFDF9] border border-black border-l-4 p-4 flex items-start gap-3 rounded-none">
+        <div id="overload-warning-banner" className="bg-[#FFFDF9] border border-black border-l-4 p-4 flex items-start gap-3 rounded-lg">
           <AlertTriangle className="w-4 h-4 text-black shrink-0 mt-1" />
           <div className="text-xs">
             <h4 className="font-mono font-bold text-black uppercase tracking-wider">Cảnh Báo Quá Tải Giới Hạn Quỹ Đạo Dunbar</h4>
@@ -348,7 +348,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         
         {/* Birthdays Panel */}
-        <div className="bg-white p-6 border border-black/15 shadow-[3px_3px_0px_rgba(0,0,0,0.05)] flex flex-col justify-between rounded-none">
+        <div className="bg-white p-6 border border-black/15 shadow-[3px_3px_0px_rgba(0,0,0,0.05)] flex flex-col justify-between rounded-2xl">
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-black/10 mb-4">
               <div className="flex items-center gap-2">
@@ -380,7 +380,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     <div 
                       key={r.id} 
                       onClick={() => onSelectRelation(r)}
-                      className={`p-3 rounded-none border flex items-center justify-between cursor-pointer group transition-all duration-200 ${
+                      className={`p-3 rounded-lg border flex items-center justify-between cursor-pointer group transition-all duration-200 ${
                         isToday 
                           ? 'bg-rose-50/70 border-rose-300 hover:bg-rose-100/70' 
                           : 'bg-[#F9F7F2]/60 border-black/10 hover:border-black hover:bg-neutral-50/50'
@@ -388,7 +388,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     >
                       <div className="flex items-center gap-3">
                         <div 
-                          className="w-10 h-10 rounded-none flex items-center justify-center text-sm font-mono font-black text-white shadow-sm shrink-0 border border-black/10"
+                          className="w-10 h-10 rounded-lg flex items-center justify-center text-sm font-mono font-black text-white shadow-sm shrink-0 border border-black/10"
                           style={{ backgroundColor: eColor }}
                         >
                           {r.name.split(' ').pop()?.charAt(0)}
@@ -405,7 +405,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
                       <div className="text-right shrink-0">
                         {isToday ? (
-                          <span className="inline-block px-2 py-0.5 text-[9px] font-mono tracking-widest font-black bg-rose-600 text-white uppercase rounded-none">
+                          <span className="inline-block px-2 py-0.5 text-[9px] font-mono tracking-widest font-black bg-rose-600 text-white uppercase rounded-md">
                             HÔM NAY 🎉
                           </span>
                         ) : (
@@ -433,11 +433,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         <div 
                           key={r.id}
                           onClick={() => onSelectRelation(r)}
-                          className="p-2.5 rounded-none border border-black/5 bg-[#F9F7F2]/30 hover:bg-neutral-50 cursor-pointer flex items-center justify-between group transition-all"
+                          className="p-2.5 rounded-lg border border-black/5 bg-[#F9F7F2]/30 hover:bg-neutral-50 cursor-pointer flex items-center justify-between group transition-all"
                         >
                           <div className="flex items-center gap-2.5">
                             <div 
-                              className="w-8 h-8 rounded-none flex items-center justify-center text-xs font-mono font-bold text-white opacity-85"
+                              className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-mono font-bold text-white opacity-85"
                               style={{ backgroundColor: eColor }}
                             >
                               {r.name.split(' ').pop()?.charAt(0)}
@@ -463,7 +463,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             )}
           </div>
 
-          <div className="mt-4 pt-4 border-t border-black/5 flex items-center justify-between bg-[#F9F7F2]/80 p-3.5 border border-black/10">
+          <div className="mt-4 pt-4 border-t border-black/5 flex items-center justify-between bg-[#F9F7F2]/80 p-3.5 border border-black/10 rounded-xl">
             <div className="flex items-center gap-2">
               <Gift className="w-3.5 h-3.5 text-black" />
               <span className="text-[11px] text-black font-mono uppercase font-bold tracking-wider">Cẩm nang tuyển lựa quà quý</span>
@@ -473,7 +473,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         {/* Holistic Element/Zodiac Analytics */}
-        <div className="bg-white p-6 border border-black/15 shadow-[3px_3px_0px_rgba(0,0,0,0.05)] flex flex-col justify-between rounded-none">
+        <div className="bg-white p-6 border border-black/15 shadow-[3px_3px_0px_rgba(0,0,0,0.05)] flex flex-col justify-between rounded-2xl">
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-black/10 mb-4">
               <div className="flex items-center gap-2">
@@ -512,7 +512,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                               {count} ({Math.round(pct)}%)
                             </span>
                           </div>
-                          <div className="w-full bg-neutral-100 h-1.5 border border-black/5 overflow-hidden">
+                          <div className="w-full bg-neutral-100 h-1.5 border border-black/5 overflow-hidden rounded-full">
                             <div 
                               className="h-full transition-all duration-500"
                               style={{ 
@@ -539,9 +539,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       {topZodiacs.map(([zodiac, count]) => {
                         return (
-                          <div key={zodiac} className="p-2 bg-[#F9F7F2]/40 border border-black/10 flex items-center justify-between rounded-none font-mono text-[11px]">
+                          <div key={zodiac} className="p-2 bg-[#F9F7F2]/40 border border-black/10 flex items-center justify-between rounded-lg font-mono text-[11px]">
                             <span className="font-editorial-serif font-black uppercase text-[#1A1A1A]">{zodiac}</span>
-                            <span className="font-mono font-black text-black bg-white border border-black/20 px-1.5 py-0.5 text-[9px]">
+                            <span className="font-mono font-black text-black bg-white border border-black/20 px-1.5 py-0.5 text-[9px] rounded-md">
                               {count} MỤC
                             </span>
                           </div>

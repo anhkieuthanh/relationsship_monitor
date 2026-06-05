@@ -37,7 +37,7 @@ export const CircleDiagram: React.FC<CircleDiagramProps> = ({
   };
 
   return (
-    <div className="flex flex-col items-center justify-center p-5 md:p-6 bg-white border border-black/15 shadow-[3px_3px_0px_rgba(0,0,0,0.05)] rounded-none">
+    <div className="flex flex-col items-center justify-center p-5 md:p-6 bg-white border border-black/15 shadow-[3px_3px_0px_rgba(0,0,0,0.05)] rounded-2xl">
       <div className="mb-4 text-center">
         <h3 className="font-editorial-serif font-black text-black text-lg uppercase tracking-tight flex items-center justify-center gap-2">
           <span>HỒ SƠ VŨ TRỤ QUAN HỆ</span>
@@ -47,7 +47,7 @@ export const CircleDiagram: React.FC<CircleDiagramProps> = ({
         </p>
       </div>
 
-      <div className="relative w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[440px] aspect-square flex items-center justify-center bg-[#F9F7F2] p-2 border border-black/10">
+      <div className="relative w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[440px] aspect-square flex items-center justify-center bg-[#F9F7F2] p-2 border border-black/10 rounded-2xl">
         <svg 
           viewBox="0 0 440 440" 
           className="w-full h-full select-none"
@@ -200,11 +200,11 @@ export const CircleDiagram: React.FC<CircleDiagramProps> = ({
 
         {/* Hover info overlay center */}
         {hoveredNode && (
-          <div className="absolute top-[41%] left-[41%] w-[18%] h-[18%] flex flex-col items-center justify-center pointer-events-none bg-black border border-white/20 text-center text-white scale-110 shadow-lg p-1 transition-all duration-300">
+          <div className="absolute top-[41%] left-[41%] w-[18%] h-[18%] flex flex-col items-center justify-center pointer-events-none bg-black border border-white/20 text-center text-white scale-110 shadow-lg p-1 transition-all duration-300 rounded-xl">
             <span className="text-[11px] font-editorial-serif font-bold truncate w-full px-1">{hoveredNode.name.split(' ').pop()}</span>
             <span className="text-[7px] font-mono text-neutral-300 mt-0.5">{calculateZodiac(hoveredNode.day, hoveredNode.month)}</span>
             {hoveredNode.element && (
-              <span className="text-[6px] font-mono font-bold px-1 rounded-none bg-white text-black mt-0.5 scale-90">
+              <span className="text-[6px] font-mono font-bold px-1 rounded-md bg-white text-black mt-0.5 scale-90">
                 {hoveredNode.element}
               </span>
             )}
@@ -223,7 +223,7 @@ export const CircleDiagram: React.FC<CircleDiagramProps> = ({
               id={`btn-circle-legend-${c.id}`}
               key={c.id}
               onClick={() => onSelectCircle(isSelected ? null : c.id)}
-              className={`px-3 py-1.5 rounded-none border text-xs font-mono tracking-wider transition-all uppercase flex items-center justify-between gap-1.5 grow ${
+              className={`px-3 py-1.5 rounded-lg border text-xs font-mono tracking-wider transition-all uppercase flex items-center justify-between gap-1.5 grow ${
                 isSelected 
                   ? `bg-black text-white hover:bg-neutral-800 border-black` 
                   : `bg-white text-neutral-800 border-black/15 hover:bg-neutral-50`
@@ -231,12 +231,12 @@ export const CircleDiagram: React.FC<CircleDiagramProps> = ({
             >
               <div className="flex items-center gap-1.5">
                 <span 
-                  className="w-2.5 h-2.5 border border-black/20" 
+                  className="w-2.5 h-2.5 rounded-full border border-black/20" 
                   style={{ backgroundColor: c.color }}
                 />
                 <span>VÒNG {c.id}</span>
               </div>
-              <span className={`font-mono font-bold px-1 ${
+              <span className={`font-mono font-bold px-1 rounded-md ${
                 isOverLimit 
                   ? 'bg-red-600 text-white animate-pulse' 
                   : isSelected ? 'bg-white/20 text-white' : 'bg-neutral-100 text-neutral-800 border border-black/10'

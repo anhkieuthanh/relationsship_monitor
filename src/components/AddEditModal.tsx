@@ -27,7 +27,16 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
   const [circle, setCircle] = useState<RelationCircle>(1);
   const [relationStrength, setRelationStrength] = useState<number>(80);
   const [notes, setNotes] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [hometown, setHometown] = useState('');
   
+  // Custom connection perspectives
+  const [lastContactDate, setLastContactDate] = useState<string>('');
+  const [interactionFrequency, setInteractionFrequency] = useState<'Hàng tuần' | 'Hàng tháng' | 'Hàng quý' | 'Hàng năm'>('Hàng tháng');
+  const [loveLanguage, setLoveLanguage] = useState<'Lời nói ái ngữ' | 'Thời gian chất lượng' | 'Quà tặng chu đáo' | 'Hành động giúp đỡ' | 'Cử chỉ ân cần' | ''>('');
+  const [sharedInterest, setSharedInterest] = useState<'Sự nghiệp' | 'Cà phê & Đàm đạo' | 'Khám phá & Trải nghiệm' | 'Học thuật & Triết lý' | 'Tâm sự gia đình' | 'Nghệ thuật & Sáng tạo' | ''>('');
+
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Load editing data if present
@@ -42,6 +51,16 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
       setCircle(editingRelation.circle);
       setRelationStrength(editingRelation.relationStrength);
       setNotes(editingRelation.notes);
+      setPhone(editingRelation.phone || '');
+      setEmail(editingRelation.email || '');
+      setHometown(editingRelation.hometown || '');
+      
+      // Load custom perspectives
+      setLastContactDate(editingRelation.lastContactDate || '');
+      setInteractionFrequency(editingRelation.interactionFrequency || 'Hàng tháng');
+      setLoveLanguage(editingRelation.loveLanguage || '');
+      setSharedInterest(editingRelation.sharedInterest || '');
+
       setErrorMsg(null);
     } else {
       // Reset to defaults for addition
@@ -54,6 +73,16 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
       setCircle(1);
       setRelationStrength(85);
       setNotes('');
+      setPhone('');
+      setEmail('');
+      setHometown('');
+      
+      // Reset custom perspectives to sensible defaults
+      setLastContactDate(new Date().toISOString().split('T')[0]);
+      setInteractionFrequency('Hàng tháng');
+      setLoveLanguage('');
+      setSharedInterest('');
+
       setErrorMsg(null);
     }
   }, [editingRelation, isOpen]);
@@ -124,12 +153,19 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
       day,
       month,
       year: parsedYear,
+      phone: phone.trim() || undefined,
+      email: email.trim() || undefined,
+      hometown: hometown.trim() || undefined,
       circle,
       relationStrength,
       notes: notes.trim(),
       zodiac,
       element,
       canChi,
+      lastContactDate: lastContactDate || undefined,
+      interactionFrequency: interactionFrequency || undefined,
+      loveLanguage: loveLanguage || undefined,
+      sharedInterest: sharedInterest || undefined,
       gifts: editingRelation ? editingRelation.gifts : [],
       aiAnalysis: editingRelation ? editingRelation.aiAnalysis : undefined,
       createdAt: editingRelation ? editingRelation.createdAt : new Date().toISOString(),
@@ -141,7 +177,7 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-lg border-2 border-black shadow-[6px_6px_0px_rgba(0,0,0,0.15)] flex flex-col max-h-[90vh] rounded-none">
+      <div className="bg-white w-full max-w-lg border-2 border-black shadow-[6px_6px_0px_rgba(0,0,0,0.15)] flex flex-col max-h-[90vh] rounded-2xl overflow-hidden">
         
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b-2 border-black shrink-0 bg-[#F9F7F2]">
@@ -150,7 +186,7 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
           </h3>
           <button 
             onClick={onClose}
-            className="text-black hover:bg-neutral-200 border border-transparent hover:border-black/20 p-1 rounded-none transition-colors"
+            className="text-black hover:bg-neutral-200 border border-transparent hover:border-black/20 p-1 rounded-lg transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -161,7 +197,7 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
           
           {/* Error Banner */}
           {errorMsg && (
-            <div className="bg-red-50 border border-red-300 text-red-900 p-3 rounded-none flex items-center gap-2 text-xs font-mono uppercase">
+            <div className="bg-red-50 border border-red-300 text-red-900 p-3 rounded-lg flex items-center gap-2 text-xs font-mono uppercase">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMsg}</span>
             </div>
@@ -179,7 +215,7 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
                 placeholder="Ví dụ: Nguyễn Thế Quân"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-none border border-black text-black placeholder-neutral-400 text-sm focus:outline-none focus:bg-[#F9F7F2]/45 focus:border-black transition-all font-sans"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-black text-black placeholder-neutral-400 text-sm focus:outline-none focus:bg-[#F9F7F2]/45 focus:border-black transition-all font-sans"
                 required
               />
             </div>
@@ -191,7 +227,7 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
                 id="select-gender"
                 value={gender}
                 onChange={(e) => setGender(e.target.value as any)}
-                className="w-full px-3.5 py-2.5 rounded-none border border-black bg-white text-black text-sm focus:outline-none focus:bg-[#F9F7F2]/45 transition-all font-mono uppercase text-xs"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-black bg-white text-black text-sm focus:outline-none focus:bg-[#F9F7F2]/45 transition-all font-mono uppercase text-xs"
               >
                 <option value="Nam">Nam</option>
                 <option value="Nữ">Nữ</option>
@@ -206,7 +242,7 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
                 id="select-relation-type"
                 value={relationType}
                 onChange={(e) => setRelationType(e.target.value as any)}
-                className="w-full px-3.5 py-2.5 rounded-none border border-black bg-white text-black text-sm focus:outline-none focus:bg-[#F9F7F2]/45 transition-all font-mono uppercase text-xs"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-black bg-white text-black text-sm focus:outline-none focus:bg-[#F9F7F2]/45 transition-all font-mono uppercase text-xs"
               >
                 <option value="Gia đình">Gia đình</option>
                 <option value="Bạn thân">Bạn thân</option>
@@ -218,14 +254,14 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
             </div>
 
             {/* Birth Date Selectors */}
-            <div className="sm:col-span-2 grid grid-cols-3 gap-2 p-3 bg-[#F9F7F2]/50 rounded-none border border-black/15">
+            <div className="sm:col-span-2 grid grid-cols-3 gap-2 p-3 bg-[#F9F7F2]/50 rounded-lg border border-black/15">
               <div className="space-y-1">
                 <label className="text-[10px] font-mono uppercase tracking-tight text-neutral-600">Ngày sinh <span className="text-red-500">*</span></label>
                 <select 
                   id="select-day"
                   value={day}
                   onChange={(e) => setDay(parseInt(e.target.value))}
-                  className="w-full px-2.5 py-1.5 rounded-none border border-black/30 bg-white text-black text-xs focus:outline-none"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-black/30 bg-white text-black text-xs focus:outline-none"
                 >
                   {daysList.map(d => <option key={d} value={d}>{d}</option>)}
                 </select>
@@ -237,7 +273,7 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
                   id="select-month"
                   value={month}
                   onChange={(e) => setMonth(parseInt(e.target.value))}
-                  className="w-full px-2.5 py-1.5 rounded-none border border-black/30 bg-white text-black text-xs focus:outline-none"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-black/30 bg-white text-black text-xs focus:outline-none"
                 >
                   {monthsList.map(m => <option key={m} value={m}>Tháng {m}</option>)}
                 </select>
@@ -249,7 +285,7 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
                   id="select-year"
                   value={year}
                   onChange={(e) => setYear(e.target.value)}
-                  className="w-full px-2.5 py-1.5 rounded-none border border-black/30 bg-white text-black text-xs focus:outline-none"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-black/30 bg-white text-black text-xs focus:outline-none"
                 >
                   <option value="">Chưa biết</option>
                   {yearsList.map(y => <option key={y} value={y}>{y}</option>)}
@@ -264,7 +300,7 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
                 id="select-circle"
                 value={circle}
                 onChange={(e) => setCircle(parseInt(e.target.value) as RelationCircle)}
-                className="w-full px-3.5 py-2.5 rounded-none border border-black bg-white text-black text-xs sm:text-sm focus:outline-none focus:bg-[#F9F7F2]/45 transition-all font-mono"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-black bg-white text-black text-xs sm:text-sm focus:outline-none focus:bg-[#F9F7F2]/45 transition-all font-mono"
               >
                 <option value="1">Vòng 1 (Inner Circle) - tối đa 5</option>
                 <option value="2">Vòng 2 (Key Partners) - tối đa 15</option>
@@ -288,7 +324,7 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
                   step="5"
                   value={relationStrength}
                   onChange={(e) => setRelationStrength(parseInt(e.target.value))}
-                  className="w-full h-1 bg-neutral-200 rounded-none appearance-none cursor-pointer accent-black"
+                  className="w-full h-1 bg-neutral-200 rounded-full appearance-none cursor-pointer accent-black"
                 />
                 <div className="flex justify-between text-[9px] font-mono text-neutral-400 mt-1 uppercase">
                   <span>Xã giao</span>
@@ -298,16 +334,111 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
               </div>
             </div>
 
+            {/* Contact details & Hometown */}
+            <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 bg-neutral-50 rounded-lg border border-black/10">
+              <div className="space-y-1">
+                <label className="text-[10px] font-mono uppercase tracking-tight text-neutral-600 font-bold">Số điện thoại</label>
+                <input 
+                  type="text" 
+                  placeholder="Ví dụ: 0912..."
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-neutral-350 bg-white text-black text-xs focus:ring-1 focus:ring-black focus:outline-none"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[10px] font-mono uppercase tracking-tight text-neutral-600 font-bold">Địa chỉ Email</label>
+                <input 
+                  type="email" 
+                  placeholder="Ví dụ: name@email..."
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-neutral-350 bg-white text-black text-xs focus:ring-1 focus:ring-black focus:outline-none"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[10px] font-mono uppercase tracking-tight text-neutral-600 font-bold">Quê quán / Gốc gác</label>
+                <input 
+                  type="text" 
+                  placeholder="Ví dụ: Hà Nam..."
+                  value={hometown}
+                  onChange={(e) => setHometown(e.target.value)}
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-neutral-350 bg-white text-black text-xs focus:ring-1 focus:ring-black focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {/* Tương tác gần nhất & Tần suất duy trì */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-mono uppercase tracking-wider text-black font-bold">Tương tác gần nhất</label>
+              <input 
+                type="date"
+                value={lastContactDate}
+                onChange={(e) => setLastContactDate(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-black bg-white text-black text-sm focus:outline-none focus:bg-[#F9F7F2]/45 transition-all font-sans"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-mono uppercase tracking-wider text-black font-bold">Tần suất duy trì</label>
+              <select 
+                value={interactionFrequency}
+                onChange={(e) => setInteractionFrequency(e.target.value as any)}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-black bg-white text-black text-xs sm:text-sm focus:outline-none focus:bg-[#F9F7F2]/45 transition-all font-mono"
+              >
+                <option value="Hàng tuần">Hàng tuần</option>
+                <option value="Hàng tháng">Hàng tháng</option>
+                <option value="Hàng quý">Hàng quý</option>
+                <option value="Hàng năm">Hàng năm</option>
+              </select>
+            </div>
+
+            {/* Ngôn ngữ yêu thích & Điểm chung cốt lõi */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-mono uppercase tracking-wider text-black font-bold">Ngôn ngữ yêu thương chính</label>
+              <select 
+                value={loveLanguage}
+                onChange={(e) => setLoveLanguage(e.target.value as any)}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-black bg-white text-black text-xs sm:text-sm focus:outline-none focus:bg-[#F9F7F2]/45 transition-all font-sans"
+              >
+                <option value="">-- Chưa thiết lập --</option>
+                <option value="Lời nói ái ngữ">🗣️ Lời nói ái ngữ (Affirmation)</option>
+                <option value="Thời gian chất lượng">🕒 Thời gian chất lượng (Quality Time)</option>
+                <option value="Quà tặng chu đáo">🎁 Quà tặng chu đáo (Gifts)</option>
+                <option value="Hành động giúp đỡ">🛠️ Hành động giúp đỡ (Acts of Service)</option>
+                <option value="Cử chỉ ân cần">🤝 Cử chỉ ân cần (Physical Touch)</option>
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-mono uppercase tracking-wider text-black font-bold">Điểm chung cốt lõi</label>
+              <select 
+                value={sharedInterest}
+                onChange={(e) => setSharedInterest(e.target.value as any)}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-black bg-white text-black text-xs sm:text-sm focus:outline-none focus:bg-[#F9F7F2]/45 transition-all font-sans"
+              >
+                <option value="">-- Chưa thiết lập --</option>
+                <option value="Sự nghiệp">💼 Sự nghiệp / Hoài bão</option>
+                <option value="Cà phê & Đàm đạo">☕ Tách cà phê / Trà đạo / Đàm đạo</option>
+                <option value="Khám phá & Trải nghiệm">⛰️ Du lịch / Đi phượt / Trải nghiệm</option>
+                <option value="Học thuật & Triết lý">📚 Học thuật / Sách vở / Triết lý ngẫm nghĩ</option>
+                <option value="Tâm sự gia đình">🏡 Gia đình / Tâm tư đời thường</option>
+                <option value="Nghệ thuật & Sáng tạo">🎨 Vẽ tranh / Ca hát / Sáng tạo nghệ thuật</option>
+              </select>
+            </div>
+
             {/* Personal bio notes / gift interest */}
             <div className="sm:col-span-2 space-y-1.5">
               <label className="text-xs font-mono uppercase tracking-wider text-black font-bold">Ghi chép sâu (Sở thích, món thích ăn, thói quen...)</label>
               <textarea 
                 id="textarea-notes"
-                placeholder="Ví dụ: Rất dễ dị ứng hải sản, thích nến thơm sả chanh, thích viết nhật ký cổ, hay thích uống trà đạo. Những thông tin này giúp AI gợi ý quà tặng đúng tâm ý người nhận tốt nhất."
+                placeholder="Ví dụ: Thói quen ăn uống, sở thích nổi trội, thói quen sinh hoạt..."
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 rows={3}
-                className="w-full px-3.5 py-2.5 rounded-none border border-black text-black placeholder-neutral-400 text-sm focus:outline-none focus:bg-[#F9F7F2]/45 transition-all resize-none font-sans"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-black text-black placeholder-neutral-400 text-sm focus:outline-none focus:bg-[#F9F7F2]/45 transition-all resize-none font-sans"
               />
             </div>
 
@@ -319,14 +450,14 @@ export const AddEditModal: React.FC<AddEditModalProps> = ({
               id="btn-cancel-modal"
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-black rounded-none text-xs font-mono uppercase tracking-wider text-black bg-white hover:bg-neutral-50 transition-all font-black"
+              className="px-4 py-2 border border-black rounded-lg text-xs font-mono uppercase tracking-wider text-black bg-white hover:bg-neutral-50 transition-all font-black"
             >
               Hủy bỏ
             </button>
             <button
               id="btn-submit-modal"
               type="submit"
-              className="px-5 py-2 border border-black rounded-none text-xs font-mono uppercase tracking-wider text-white bg-black hover:bg-neutral-900 transition-all font-black"
+              className="px-5 py-2 border border-black rounded-lg text-xs font-mono uppercase tracking-wider text-white bg-black hover:bg-neutral-900 transition-all font-black"
             >
               Lưu liên kết ghi sổ
             </button>

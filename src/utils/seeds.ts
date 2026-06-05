@@ -14,8 +14,13 @@ const rawSeeds = [
     year: 1996,
     phone: "0912345678",
     email: "khang.nguyen@example.com",
+    hometown: "Sapa, Lào Cai",
     circle: 1 as const,
     relationStrength: 95,
+    lastContactDate: "2026-06-03",
+    interactionFrequency: "Hàng tuần" as const,
+    loveLanguage: "Thời gian chất lượng" as const,
+    sharedInterest: "Cà phê & Đàm đạo" as const,
     notes: "Rất thích thưởng thức cà phê phin đậm đà, đam mê đọc sách trinh thám và viết mã nguồn mở. Là người đồng hành bền bỉ từ thời cấp ba."
   },
   {
@@ -28,8 +33,13 @@ const rawSeeds = [
     year: 1992,
     phone: "0987654321",
     email: "maianh.tran@example.com",
+    hometown: "Hải Phòng",
     circle: 1 as const,
     relationStrength: 98,
+    lastContactDate: "2026-06-01",
+    interactionFrequency: "Hàng tuần" as const,
+    loveLanguage: "Hành động giúp đỡ" as const,
+    sharedInterest: "Tâm sự gia đình" as const,
     notes: "Chị gái ruột thịt chu đáo. Thích làm bánh, sưu tầm các loại trà thảo mộc cao cấp và chăm sóc cây hoa đá cảnh để bàn làm việc."
   },
   {
@@ -42,8 +52,13 @@ const rawSeeds = [
     year: 1990,
     phone: "0909998888",
     email: "triet.le@business.com",
+    hometown: "Hà Nội",
     circle: 2 as const,
     relationStrength: 80,
+    lastContactDate: "2026-05-15",
+    interactionFrequency: "Hàng quý" as const,
+    loveLanguage: "Quà tặng chu đáo" as const,
+    sharedInterest: "Sự nghiệp" as const,
     notes: "Đối tác chiến lược đáng tin cậy. Thích sưu tầm ví da bò cao cấp sẫm màu, bút ký lịch lãm và thường đi đánh Golf cuối tuần."
   },
   {
@@ -56,8 +71,13 @@ const rawSeeds = [
     year: 1998,
     phone: "0345678910",
     email: "nam.pham@company.com",
+    hometown: "Đà Nẵng",
     circle: 3 as const,
     relationStrength: 65,
+    lastContactDate: "2026-05-20",
+    interactionFrequency: "Hàng tháng" as const,
+    loveLanguage: "Lời nói ái ngữ" as const,
+    sharedInterest: "Học thuật & Triết lý" as const,
     notes: "Đồng nghiệp chung phòng thiết kế. Thích các mô hình lắp ghép Lego kỹ thuật cao, đồ chơi khoa học độc lạ và đam mê nhạc Lo-fi."
   },
   {
@@ -70,8 +90,13 @@ const rawSeeds = [
     year: 2000,
     phone: "0765432109",
     email: "thuylinh.vu@example.com",
+    hometown: "Đà Lạt, Lâm Đồng",
     circle: 4 as const,
     relationStrength: 45,
+    lastContactDate: "2026-04-10",
+    interactionFrequency: "Hàng năm" as const,
+    loveLanguage: "Thời gian chất lượng" as const,
+    sharedInterest: "Khám phá & Trải nghiệm" as const,
     notes: "Bạn thời đại học vừa gặp lại. Cá tính hướng ngoại phóng khoáng, rất thích đi dã ngoại cuối tuần, chụp hình phong cảnh và ưa xê dịch phượt núi sương mù."
   }
 ];
