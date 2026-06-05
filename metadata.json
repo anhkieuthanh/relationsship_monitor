@@ -1,0 +1,6 @@
+{
+  "name": "Dunbar Circles",
+  "description": "Dunbar relationship circle manager with zodiac, element compatibilities, and AI analytical gift ideas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
