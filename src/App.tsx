@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Relation, RelationCircle, UserPersonalProfile } from './types';
-import { getSeedRelations } from './utils/seeds';
 import { CircleDiagram } from './components/CircleDiagram';
 import { DashboardView } from './components/DashboardView';
 import { AddEditModal } from './components/AddEditModal';
@@ -49,7 +48,7 @@ export default function App() {
   // My Personal Profile state
   const [myProfile, setMyProfile] = useState<UserPersonalProfile | null>(null);
 
-  // Initialize data (on mount) from localStorage or seeds
+  // Initialize data (on mount) from localStorage only
   useEffect(() => {
     // Load my profile
     const cachedProfile = localStorage.getItem('dunbar_my_profile');
@@ -64,17 +63,20 @@ export default function App() {
     const cached = localStorage.getItem('dunbar_relations');
     if (cached) {
       try {
-        setRelations(JSON.parse(cached));
+        const parsedRelations = JSON.parse(cached) as Relation[];
+        const cleanedRelations = parsedRelations.filter(r => !r.id?.startsWith('seed-'));
+        setRelations(cleanedRelations);
+        if (cleanedRelations.length !== parsedRelations.length) {
+          localStorage.setItem('dunbar_relations', JSON.stringify(cleanedRelations));
+        }
       } catch (e) {
-        console.error("Lỗi parse dữ liệu từ localStorage, nạp dữ liệu mẫu.", e);
-        const seeds = getSeedRelations();
-        setRelations(seeds);
-        localStorage.setItem('dunbar_relations', JSON.stringify(seeds));
+        console.error("Lỗi parse dữ liệu từ localStorage, reset về rỗng.", e);
+        setRelations([]);
+        localStorage.setItem('dunbar_relations', JSON.stringify([]));
       }
     } else {
-      const seeds = getSeedRelations();
-      setRelations(seeds);
-      localStorage.setItem('dunbar_relations', JSON.stringify(seeds));
+      setRelations([]);
+      localStorage.setItem('dunbar_relations', JSON.stringify([]));
     }
   }, []);
 
