@@ -797,11 +797,7 @@ export const ProfileViewModal: React.FC<ProfileViewModalProps> = ({
                   <div className="max-w-md mx-auto space-y-2">
                     <h4 className="font-editorial-serif font-black text-black text-sm uppercase">Khai Mở Luận Giải Nhân Duyên AI</h4>
                     <p className="text-xs text-neutral-600 leading-relaxed font-sans">
-<<<<<<< HEAD
-                      Hợp tác cùng mô hình trí tuệ nhân tạo Gemini 3.5 Flash để bóc tách thấu triệt sự kết giao hoàng đạo chòm sao và bói quẻ mệnh ngũ hành âm dương. Từ đó lập ra định hướng quà tặng đắc ý, bồi đắp vận khí cho hai bên kết thắt mật thiết.
-=======
                       Kích hoạt mô hình ngôn ngữ AI để giải mã giao giao hội chiêm tinh phương Tây (Chòm sao {relation.zodiac}) {relation.year ? `và vũ trụ hoàng căn phương Đông (Năm ${relation.canChi} - Mệnh ${relation.element})` : ''} nhằm lập mưu kế tặng quà đắc nhân tâm nhất.
->>>>>>> 3405bb2 (feat: switch AI provider to LLMGate and remove seed data)
                     </p>
                   </div>
                   
@@ -818,11 +814,7 @@ export const ProfileViewModal: React.FC<ProfileViewModalProps> = ({
                     ) : (
                       <>
                         <Sparkles className="w-4 h-4" />
-<<<<<<< HEAD
-                        KHAI BÚT LUẬN GIẢI GEMINI
-=======
                         PHÂN TÍCH NHÂN DIỆN AI
->>>>>>> 3405bb2 (feat: switch AI provider to LLMGate and remove seed data)
                       </>
                     )}
                   </button>
